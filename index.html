@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>Rasya Digital — Order Center</title>
+  <style>
+    :root{--bg:#060b13;--panel:#0c1625;--panel2:#101e31;--line:#1c3049;--blue:#2588ff;--blue2:#55a5ff;--text:#edf4ff;--muted:#91a4bb}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
+    header{height:70px;border-bottom:1px solid rgba(126,166,210,.13);display:flex;align-items:center;background:#07111f;position:sticky;top:0;z-index:10}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:19px;font-weight:800;letter-spacing:.4px}.brand span{color:var(--blue2)}
+    .navlinks{display:flex;gap:24px;color:#b5c5d8;font-size:13px}.navlinks a:hover{color:white}
+    .hero{padding:28px 0 20px}
+    .video-frame{overflow:hidden;border:1px solid #203a59;border-radius:15px;background:#02060b;box-shadow:0 14px 40px #0008}
+    video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#02060b}
+    .intro{padding:44px 0 28px;display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center}
+    .eyebrow{color:#69adff;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(32px,5vw,53px);line-height:1.12;margin:12px 0 16px;letter-spacing:-1.5px}
+    .lead{color:var(--muted);max-width:600px;font-size:15px}
+    .developer{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:#dceaff;font-weight:700}
+    .verified{width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#1688f8;color:white;font-size:11px;font-weight:bold}
+    .hero-card{border:1px solid var(--line);background:linear-gradient(145deg,#10233a,#0a1422);border-radius:14px;padding:22px}
+    .hero-card strong{font-size:14px}.hero-card p{color:var(--muted);font-size:13px;margin-bottom:0}
+    .section{padding:30px 0 48px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}
+    h2{font-size:25px;margin:5px 0}.sub{font-size:13px;color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .product{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:20px;transition:.2s}
+    .product:hover{border-color:#347fc9;transform:translateY(-3px)}
+    .product-icon{width:42px;height:42px;border-radius:11px;background:#102c4b;color:#71b5ff;display:grid;place-items:center;font-size:20px;margin-bottom:17px}
+    .product h3{margin:0 0 8px;font-size:17px}.product p{margin:0;color:var(--muted);font-size:13px;min-height:60px}
+    .tag{display:inline-block;color:#8fc5ff;background:#102a45;border:1px solid #1e4770;border-radius:30px;padding:4px 9px;font-size:10px;margin-top:15px}
+    .order-area{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .panel{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:22px}
+    label{display:block;font-size:12px;color:#b8c8da;margin:13px 0 7px}
+    input,select,textarea{width:100%;border:1px solid #263d58;background:#081321;color:white;border-radius:8px;padding:12px;font:inherit;font-size:13px;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:#398de5}textarea{min-height:95px;resize:vertical}
+    .btn{border:0;background:var(--blue);color:white;font-weight:700;border-radius:8px;padding:13px 17px;display:inline-flex;justify-content:center;align-items:center;gap:8px;cursor:pointer;font-size:13px;width:100%;margin-top:17px}
+    .btn:hover{background:#1475e8}.note{color:var(--muted);font-size:12px;margin-top:12px}
+    .steps{display:grid;gap:14px}.step{display:flex;gap:12px;align-items:flex-start}.num{flex:0 0 28px;height:28px;border-radius:8px;background:#102d4c;color:#78baff;display:grid;place-items:center;font-weight:bold;font-size:12px}.step strong{font-size:13px}.step p{margin:3px 0 0;color:var(--muted);font-size:12px}
+    footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:760px){.navlinks{gap:12px;font-size:12px}.intro{grid-template-columns:1fr;padding-top:32px}.grid{grid-template-columns:1fr}.product p{min-height:0}.order-area{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+    @media(max-width:420px){.navlinks a:nth-child(2){display:none}.brand{font-size:17px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#">RASYA<span>.</span></a>
+  <nav class="navlinks"><a href="#layanan">Layanan</a><a href="#cara-order">Cara Order</a><a href="#order">Order</a></nav>
+</div></header>
+
+<main>
+  <section class="hero wrap">
+    <div class="video-frame">
+      <video controls playsinline preload="metadata" poster="">
+        <source src="1000705164.mp4" type="video/mp4">
+        Browser Anda tidak mendukung pemutar video.
+      </video>
+    </div>
+  </section>
+
+  <section class="wrap intro">
+    <div>
+      <div class="eyebrow">Digital service • Order center</div>
+      <h1>Solusi digital,<br>lebih praktis.</h1>
+      <p class="lead">Layanan pemesanan website, aplikasi, dan script dalam satu tempat. Pilih layanan yang dibutuhkan, isi detail pesanan, lalu kirim melalui WhatsApp.</p>
+      <div class="developer">Developer: Rasya <span class="verified" aria-label="Terverifikasi">✓</span></div>
+    </div>
+    <aside class="hero-card">
+      <strong>RASYA DIGITAL SERVICE</strong>
+      <p>Pemesanan dibuat langsung melalui WhatsApp agar kebutuhan dan detail project dapat dikonfirmasi terlebih dahulu.</p>
+    </aside>
+  </section>
+
+  <section class="section wrap" id="layanan">
+    <div class="section-head"><div><div class="eyebrow">Daftar layanan</div><h2>Pilih kebutuhan Anda</h2><p class="sub">Pilih salah satu kategori untuk memulai pemesanan.</p></div></div>
+    <div class="grid">
+      <article class="product"><div class="product-icon">⌘</div><h3>Website</h3><p>Pembuatan landing page, website profil, katalog, dan website sesuai kebutuhan project.</p><span class="tag">WEB DEVELOPMENT</span></article>
+      <article class="product"><div class="product-icon">▣</div><h3>Aplikasi (APK)</h3><p>Konsultasikan ide aplikasi Android, fitur yang diperlukan, dan bentuk aplikasi yang diinginkan.</p><span class="tag">APP DEVELOPMENT</span></article>
+      <article class="product"><div class="product-icon">‹/›</div><h3>Script</h3><p>Pembuatan atau penyesuaian script untuk kebutuhan project yang jelas dan penggunaan yang sah.</p><span class="tag">SCRIPT & TOOLS</span></article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="order">
+    <div class="section-head"><div><div class="eyebrow">Pemesanan</div><h2>Buat pesanan</h2><p class="sub">Lengkapi formulir di bawah. Pesanan akan diteruskan ke WhatsApp.</p></div></div>
+    <div class="order-area">
+      <div class="panel">
+        <form id="orderForm">
+          <label for="nama">Nama</label><input id="nama" name="nama" placeholder="Nama Anda" required>
+          <label for="layananSelect">Jenis layanan</label>
+          <select id="layananSelect" name="layanan" required>
+            <option value="">Pilih layanan</option><option>Website</option><option>Aplikasi (APK)</option><option>Script</option>
+          </select>
+          <label for="detail">Detail kebutuhan</label><textarea id="detail" name="detail" placeholder="Jelaskan fitur atau kebutuhan yang Anda inginkan..." required></textarea>
+          <label for="budget">Estimasi budget (opsional)</label><input id="budget" name="budget" placeholder="Contoh: Rp100.000">
+          <button class="btn" type="submit">Kirim order via WhatsApp <span>↗</span></button>
+          <p class="note">WhatsApp akan terbuka dengan pesan pesanan yang sudah disiapkan. Periksa kembali sebelum mengirim.</p>
+        </form>
+      </div>
+      <aside class="panel" id="cara-order">
+        <div class="eyebrow">Prosedur</div><h2 style="font-size:20px;margin:7px 0 20px">Cara pemesanan</h2>
+        <div class="steps">
+          <div class="step"><span class="num">01</span><div><strong>Pilih layanan</strong><p>Tentukan apakah Anda membutuhkan website, aplikasi, atau script.</p></div></div>
+          <div class="step"><span class="num">02</span><div><strong>Isi detail pesanan</strong><p>Tulis gambaran project, fitur, dan estimasi budget jika ada.</p></div></div>
+          <div class="step"><span class="num">03</span><div><strong>Kirim melalui WhatsApp</strong><p>Pesan akan diarahkan ke nomor admin untuk konfirmasi lebih lanjut.</p></div></div>
+        </div>
+        <p class="note">Harga, waktu pengerjaan, dan ruang lingkup project dikonfirmasi sebelum pekerjaan dimulai.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap foot"><span>© <span id="year"></span> Rasya Digital. All rights reserved.</span><span>Developer: Rasya ✓</span></div></footer>
+<script>
+  const WHATSAPP_NUMBER = "62895321998707";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("orderForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    const nama = document.getElementById("nama").value.trim();
+    const layanan = document.getElementById("layananSelect").value;
+    const detail = document.getElementById("detail").value.trim();
+    const budget = document.getElementById("budget").value.trim() || "Belum ditentukan";
+    if (!nama || !layanan || !detail) {
+      alert("Mohon lengkapi nama, jenis layanan, dan detail kebutuhan.");
+      return;
+    }
+    const pesan = [
+      "Halo Rasya, saya ingin melakukan pemesanan.",
+      "",
+      "Nama: " + nama,
+      "Layanan: " + layanan,
+      "Detail: " + detail,
+      "Estimasi budget: " + budget
+    ].join("\\n");
+    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(pesan), "_blank");
+  });
+</script>
+</body>
+</html>
